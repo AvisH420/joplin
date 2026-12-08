@@ -487,6 +487,14 @@ describe('McpServer', () => {
 		expect(reloaded.parent_id).toBe(parent.id);
 	});
 
+	test('structured tool results are compact JSON', async () => {
+		const response = await McpServer.instance().handleRequest({
+			jsonrpc: '2.0', id: 1, method: 'tools/call',
+			params: { name: 'create_notebook', arguments: { title: 'Compact' } },
+		});
+		expect(response.result.content[0].text).not.toMatch(/\n|: /);
+	});
+
 	test('update_note append adds text to the existing body', async () => {
 		const folder = await Folder.save({ title: 'F' });
 		const note = await Note.save({ title: 't', body: 'start', parent_id: folder.id });
