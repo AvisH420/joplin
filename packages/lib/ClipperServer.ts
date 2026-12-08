@@ -230,7 +230,7 @@ export default class ClipperServer {
 
 			const execRequest = async (request: import('http').IncomingMessage, body = '', files: RequestFile[] = []) => {
 				try {
-					const response = await this.api_.route(request.method as Parameters<Api['route']>[0], url.pathname, url.query, body, files);
+					const response = await this.api_.route(request.method as Parameters<Api['route']>[0], url.pathname, url.query, body, files, request.headers);
 					writeResponse(200, response);
 				} catch (error) {
 					this.logger().error(error);

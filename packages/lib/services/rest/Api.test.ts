@@ -541,6 +541,22 @@ describe('services/rest/Api', () => {
 		expect(hasThrown).toBe(true);
 	}));
 
+	it.each([
+		['valid bearer token', { authorization: 'Bearer mytoken' }, null, true],
+		['valid bearer scheme in lowercase', { authorization: 'bearer mytoken' }, null, true],
+		['wrong bearer token', { authorization: 'Bearer wrong' }, null, false],
+		['wrong bearer token with valid query token', { authorization: 'Bearer wrong' }, { token: 'mytoken' }, false],
+		['valid bearer token with wrong query token', { authorization: 'Bearer mytoken' }, { token: 'wrong' }, true],
+		['non-bearer scheme', { authorization: 'Basic mytoken' }, null, false],
+		['query token only', {}, { token: 'mytoken' }, true],
+		['no token', {}, null, false],
+	])('should handle the Authorization header: %s', (async (_name, headers, query, isAllowed) => {
+		api = new Api('mytoken');
+
+		const hasThrown = await checkThrowAsync(async () => await api.route(RequestMethod.GET, 'notes', query, null, null, headers));
+		expect(hasThrown).toBe(!isAllowed);
+	}));
+
 	it('should add tags to notes', (async () => {
 		const tag = await Tag.save({ title: 'mon étiquette' });
 		const note = await Note.save({ title: 'ma note' });

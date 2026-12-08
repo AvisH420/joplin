@@ -29,6 +29,8 @@ This would be an example of valid cURL call using a token:
 curl http://localhost:41184/notes?token=ABCD123ABCD123ABCD123ABCD123ABCD123
 ```
 
+Alternatively, the token can be sent in an `Authorization: Bearer ABCD123ABCD123ABCD123ABCD123ABCD123` header, which takes precedence over the query parameter.
+
 In the documentation below, the token will not be specified every time however you will need to include it.
 
 If needed you may also [request the token programmatically](https://github.com/laurent22/joplin/blob/dev/readme/dev/spec/clipper_auth.md)
